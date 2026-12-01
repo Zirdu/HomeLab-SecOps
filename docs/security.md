@@ -19,35 +19,67 @@ objectives include:
 
 ## 3. SSH Access & Authentication
 - SSH access allowed only via key-based authentication
+  (`PubkeyAuthentication yes`, `PasswordAuthentication no`,
+  `PermitEmptyPasswords no`)
 - Root login disabled
-- Port obfuscation or custom port recommended for additional obscurity
+- Non-default port may be used to reduce automated scan noise; this is not
+  considered a security control on its own
+- On Debian Trixie, SSH uses systemd socket activation: a non-default port must
+  be declared in an `ssh.socket` override, not only in `sshd_config`
 - Monitoring of login attempts through log analysis
 
 ## 4. Firewall & Network Policies
 - Host-based firewall (UFW) active with allowlist rules only
-- No direct exposure of services to the Internet
-- VPN (WireGuard) provides secure external access when required
+  (deny incoming, allow outgoing)
+- Administrative services are never exposed to the Internet; a single service
+  is published over HTTPS through a reverse proxy
+- VPN (WireGuard) provides secure external administrative access
 - Network segmentation for container workloads to reduce lateral movement
 
 ## 5. Intrusion Detection & Prevention
-- Fail2Ban configured to block repeated failed login attempts
+- Fail2Ban configured to block repeated failed login attempts; configuration is
+  kept in `jail.local`, never in the packaged `jail.conf`
+- Firewall logging enabled as an input for Fail2Ban
 - Hooks trigger alerts via scripts to notify administrator of suspicious events
 - Log analysis scripts detect unusual authentication patterns
 - Proactive measures in place to mitigate brute-force or automated attacks
 
-## 6. Container Security
+## 6. Malware & Rootkit Detection
+Complementary tools are used, each covering a different layer:
+
+| Tool | Focus | Usage |
+|------|-------|-------|
+| ClamAV | Signature-based antivirus | Daemon with automatic signature updates (freshclam) |
+| Linux Malware Detect (maldet) | Web/user-space malware (webshells, backdoors) | Integrated with ClamAV as scan engine |
+| rkhunter | Rootkits, modified binaries, suspicious permissions | Deep system integrity checks |
+| chkrootkit | Known rootkit signatures (heuristic) | Fast complementary checks |
+
+Recommended workflow:
+1. Update signatures (`freshclam`, `maldet -u`, `rkhunter --update`)
+2. Quick check with chkrootkit
+3. Deep system check with `rkhunter --checkall`
+4. Targeted scan of user and data paths with maldet
+5. Manual review of rootkit findings (heuristics may produce false positives)
+6. Results summarized and sent to the alerting channel
+
+Given the limited resources of the hardware, scans are scheduled during
+low-load hours and limited to relevant paths (excluding `/proc`, `/sys`,
+`/dev`, `/run`).
+
+## 7. Container Security
 - Containers run rootless to minimize privilege escalation risk
 - Each workload isolated to prevent cross-container compromise
 - Immutable container images where possible
 - Security principles applied to Quadlets and systemd integration
 
-## 7. Logging & Alerting
+## 8. Logging & Alerting
 - Centralized logging for system, SSH, and container events
-- Alerts delivered through automated scripts (e.g., Telegram)
+- Alerts delivered through automated scripts to dedicated Telegram bots, each
+  with its own isolated configuration
 - Logs structured to support both operational monitoring and security review
 - Retention policies ensure relevant events are kept for incident analysis
 
-## 8. Security Best Practices
+## 9. Security Best Practices
 - Apply defense-in-depth principles at host, container, and network level
 - Regularly review and update scripts, firewall rules, and container policies
 - Avoid exposing sensitive configuration or credentials in repositories

@@ -10,11 +10,23 @@ operations and security events. The main objectives are:
 - Maintain auditable dashboards and metrics for ongoing analysis
 
 ## 2. Stack Components
-- **Grafana:** Dashboard visualization and alerting
-- **Prometheus:** Metrics collection from system and container workloads
-- **Loki:** Centralized log aggregation
-- **Promtail:** Log shipping from host and containers
+- **Grafana:** Dashboard visualization and alerting; queries Prometheus and Loki
+- **Prometheus:** Time-series metrics (CPU, memory, disk, service and
+  application metrics)
+- **Loki:** Centralized log aggregation; indexes labels only, not full log
+  content, which keeps resource usage low
+- **Promtail:** Reads host and container logs, adds labels and ships them to
+  Loki (collection only, no processing)
 - **Custom scripts:** Parse logs, generate alerts via Telegram
+
+Data flow: Prometheus scrapes and stores metrics → Grafana queries them;
+Promtail ships logs → Loki stores them → Grafana queries them.
+
+> Status: Grafana has been deployed; Prometheus, Loki and Promtail are being
+> integrated. The stack is temporarily stopped while a storage reliability
+> issue is investigated (see [Lessons learned — INC-03](lessons-learned.md#inc-03--jellyfin-database-disk-image-is-malformed)).
+> Its write load on the microSD card (several GB per day) is one of the
+> variables under analysis.
 
 ## 3. Metrics Collection
 - System metrics: CPU, memory, disk usage, uptime
@@ -38,9 +50,11 @@ operations and security events. The main objectives are:
 - Reduces alert fatigue by focusing on actionable events
 
 ## 7. Automation & Provisioning
-- Dashboards, datasources, and alerts are provisioned via code
+> Status: planned. Provisioning files are not yet published in this repository.
+
+- Dashboards, datasources, and alerts are intended to be provisioned via code
 - Container deployment is automated through rootless Podman Quadlets
-- Log parsing and alert scripts integrated with CI/CD or system timers
+- Log parsing and alert scripts are intended to run via systemd timers
 
 ## 8. Security Considerations
 - Logs and metrics are collected securely without exposing sensitive data

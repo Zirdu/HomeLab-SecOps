@@ -99,12 +99,14 @@ operational awareness.
 
 ## 6. Threat Model Integration
 
-The detection layer directly supports identified threats in the Threat Model:
+The detection layer directly supports identified threats in the
+[Threat Model](threat-model.md#threat-register):
 
 * T1 (Unauthorized access) → SSH monitoring & authentication alerts
 * T2 (Container exploitation) → Service integrity & container monitoring
 * T3 (DoS) → Resource and availability monitoring
 * T4 (Supply chain risk) → Runtime anomaly visibility
+* T5 (Data loss or unavailability) → Database health checks & service availability
 
 This ensures that monitoring is risk-driven rather than tool-driven.
 
