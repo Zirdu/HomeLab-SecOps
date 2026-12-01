@@ -1,0 +1,32 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secrets/
+*.secret
+
+# VPN configuration
+*.conf.wg
+wg*.conf
+
+# Logs and runtime data
+*.log
+logs/
+*.pid
+*.tmp
+
+# Editors and OS artifacts
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
