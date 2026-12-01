@@ -1,0 +1,4 @@
+# prometheus.container - Podman Quadlet for Prometheus.
+#
+# Status: pending publication.
+# Sensitive values (ports, volumes, credentials) are intentionally excluded.

@@ -1,0 +1,4 @@
+# promtail.container - Podman Quadlet for Promtail.
+#
+# Status: pending publication.
+# Sensitive values (ports, volumes, credentials) are intentionally excluded.

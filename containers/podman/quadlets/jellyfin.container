@@ -1,0 +1,4 @@
+# jellyfin.container - Podman Quadlet for Jellyfin.
+#
+# Status: pending publication.
+# Sensitive values (ports, volumes, credentials) are intentionally excluded.

@@ -1,0 +1,4 @@
+# traefik.container - Podman Quadlet for Traefik.
+#
+# Status: pending publication.
+# Sensitive values (ports, volumes, credentials) are intentionally excluded.

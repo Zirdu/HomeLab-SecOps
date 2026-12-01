@@ -1,0 +1,4 @@
+# loki.container - Podman Quadlet for Loki.
+#
+# Status: pending publication.
+# Sensitive values (ports, volumes, credentials) are intentionally excluded.

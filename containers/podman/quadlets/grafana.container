@@ -1,0 +1,4 @@
+# grafana.container - Podman Quadlet for Grafana.
+#
+# Status: pending publication.
+# Sensitive values (ports, volumes, credentials) are intentionally excluded.
