@@ -7,8 +7,8 @@ provide a stable and auditable infrastructure while supporting containerized
 workloads.
 
 ## 2. System Components
-- **Hardware:** Raspberry Pi 5 (8 GB RAM), ARM64 (aarch64)
-- **Base OS:** Raspberry Pi OS based on Debian GNU/Linux 13 (Trixie)
+- **Hardware:** Raspberry Pi single-board computer, ARM64 (aarch64)
+- **Base OS:** Debian-based Linux distribution
 - **Container runtime:** Podman (rootless) integrated with systemd via Quadlets
 - **Reverse proxy:** Traefik (rootless), HTTPS termination for published services
 - **Security layers:** UFW firewall, Fail2Ban, SSH hardening, malware and
@@ -23,7 +23,7 @@ privilege. Key workloads include:
 
 - **Edge:** Traefik reverse proxy
 - **Observability stack:** Prometheus, Grafana, Loki, Promtail
-- **Media services:** Jellyfin
+- **Application services:** self-hosted applications for internal use
 - **CI/CD (planned):** Jenkins
 - Containers orchestrated via systemd Quadlets for automatic start and recovery
 
@@ -45,13 +45,13 @@ network.
 - Logging and alerts ensure visibility on any unauthorized access attempts
 
 ## 5. Storage & Resilience
-- The system currently runs from a microSD card through a USB reader, which is
-  the main known reliability risk (see [Lessons learned](lessons-learned.md))
+- Storage reliability is treated as a first-class risk (see
+  [Lessons learned](lessons-learned.md))
 - Application databases (SQLite) use WAL journaling to improve resilience
   against unexpected power loss
 - Full-disk images and verified application backups are taken before risky
   operations such as system upgrades
-- Planned: migrate the root filesystem to USB/NVMe SSD storage
+- Planned: migrate the root filesystem to SSD storage
 
 ## 6. Observability Integration
 - Centralized log aggregation and metric collection

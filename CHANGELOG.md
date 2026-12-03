@@ -22,14 +22,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Placeholder headers for scripts and Quadlets pending implementation.
 
 ### Changed
-- Platform corrected to Raspberry Pi 5 (ARM64) with Raspberry Pi OS based on
-  Debian 13, instead of Debian x64.
+- Platform corrected to Raspberry Pi (ARM64) with a Debian-based OS, instead of
+  Debian x64.
 - Exposure model corrected: administrative services stay private and a single
   service is published over HTTPS through the reverse proxy.
-- Observability status updated (Grafana deployed, stack temporarily stopped).
+- Observability status updated (Grafana deployed).
 - Renamed `docs/detection & monitoring.md` to `docs/detection-monitoring.md`.
 - Renamed `scripts/maintenance/system-healt.sh` to `system-health.sh`.
-- Clarified service roles in `docs/architecture.md` (observability vs. media).
+- Clarified service roles in `docs/architecture.md` (observability vs. application services).
 - Clarified that a non-default SSH port is not a security control.
 - Marked provisioning-as-code as planned in `docs/observability.md`.
 

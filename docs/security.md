@@ -24,8 +24,8 @@ objectives include:
 - Root login disabled
 - Non-default port may be used to reduce automated scan noise; this is not
   considered a security control on its own
-- On Debian Trixie, SSH uses systemd socket activation: a non-default port must
-  be declared in an `ssh.socket` override, not only in `sshd_config`
+- On recent Debian releases, SSH uses systemd socket activation: a non-default
+  port must be declared in an `ssh.socket` override, not only in `sshd_config`
 - Monitoring of login attempts through log analysis
 
 ## 4. Firewall & Network Policies
@@ -62,9 +62,8 @@ Recommended workflow:
 5. Manual review of rootkit findings (heuristics may produce false positives)
 6. Results summarized and sent to the alerting channel
 
-Given the limited resources of the hardware, scans are scheduled during
-low-load hours and limited to relevant paths (excluding `/proc`, `/sys`,
-`/dev`, `/run`).
+Scans are scheduled and scoped to keep resource usage under control on
+constrained hardware.
 
 ## 7. Container Security
 - Containers run rootless to minimize privilege escalation risk

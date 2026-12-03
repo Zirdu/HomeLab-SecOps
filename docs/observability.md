@@ -23,10 +23,7 @@ Data flow: Prometheus scrapes and stores metrics → Grafana queries them;
 Promtail ships logs → Loki stores them → Grafana queries them.
 
 > Status: Grafana has been deployed; Prometheus, Loki and Promtail are being
-> integrated. The stack is temporarily stopped while a storage reliability
-> issue is investigated (see [Lessons learned — INC-03](lessons-learned.md#inc-03--jellyfin-database-disk-image-is-malformed)).
-> Its write load on the microSD card (several GB per day) is one of the
-> variables under analysis.
+> integrated.
 
 ## 3. Metrics Collection
 - System metrics: CPU, memory, disk usage, uptime

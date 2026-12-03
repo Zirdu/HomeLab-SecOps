@@ -1,9 +1,9 @@
 # HomeLab-SecOps
-Security-focused DevOps homelab on a Raspberry Pi 5 with automation, observability and defensive controls
+Security-focused DevOps homelab on a Raspberry Pi with automation, observability and defensive controls
 
 HomeLab-SecOps is a security-focused DevOps and Platform Engineering project
-running on a Raspberry Pi 5 (ARM64) with Raspberry Pi OS based on Debian 13
-(Trixie), designed as an edge / small-scale production-like environment.
+running on a single-board ARM64 computer (Raspberry Pi) with a Debian-based
+operating system, designed as an edge / small-scale production-like environment.
 
 The project emphasizes automation, observability, and defensive security
 principles, following a blue team mindset and avoiding unnecessary exposure of
@@ -50,14 +50,12 @@ monitored and logged centrally.
 ```mermaid
 flowchart LR
     admin([Administrator]) -->|WireGuard VPN / SSH keys| fw
-    user([Media user]) -->|HTTPS| router[Router NAT]
-    router --> fw
 
-    subgraph host[Raspberry Pi 5 · Debian 13]
+    subgraph host[Raspberry Pi · Debian-based]
         fw[UFW firewall + Fail2Ban]
         subgraph podman[Rootless Podman + systemd Quadlets]
             traefik[Traefik reverse proxy]
-            jelly[Jellyfin]
+            apps[Application services]
             prom[Prometheus]
             loki[Loki]
             promtail[Promtail]
@@ -67,7 +65,7 @@ flowchart LR
     end
 
     fw --> traefik
-    traefik -->|internal network| jelly
+    traefik -->|internal network| apps
     promtail -->|logs| loki
     prom -->|metrics| grafana
     loki -->|logs| grafana
@@ -148,15 +146,15 @@ Provisioning and configuration management are designed to be treated as code.
 
 | Area | Status |
 |------|--------|
-| Raspberry Pi 5 · Raspberry Pi OS (Debian 13 Trixie), ARM64 | Operational |
+| Raspberry Pi · Debian-based OS, ARM64 | Operational |
 | Rootless container runtime (Podman + Quadlets) | Operational |
 | Reverse proxy (Traefik) with HTTPS | Operational |
-| Media service (Jellyfin) | Operational |
+| Application services | Operational |
 | Secure remote access (WireGuard VPN, key-based SSH) | Operational |
 | Firewall and intrusion prevention (UFW, Fail2Ban) | Operational |
 | Malware and rootkit scanning | Operational |
 | Telegram alerting bots | Operational |
-| Observability stack | In development (temporarily stopped, see INC-03) |
+| Observability stack | In development |
 | Documentation | Published |
 | Quadlet definitions in this repository | Pending publication |
 | Automation scripts in this repository | Pending implementation |
@@ -169,9 +167,9 @@ See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Roadmap
 
-- Migrate the root filesystem from microSD to SSD storage
+- Migrate the root filesystem to SSD storage
 - Database health checks and verified backups with Telegram alerts
-- Re-enable and complete the observability stack
+- Complete the observability stack
 - Expand security-focused dashboards and alerts
 - Advanced log correlation for incident detection
 - TLS enforcement for internal services

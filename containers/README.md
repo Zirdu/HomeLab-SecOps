@@ -12,7 +12,7 @@ All services run as rootless Podman containers managed by systemd. See
 | Grafana | Dashboards and alerting |
 | Loki | Centralized log aggregation |
 | Promtail | Log shipping to Loki |
-| Jellyfin | Media service |
+| Application services | Self-hosted applications |
 
 Operating procedures: [Operations runbook](../docs/operations.md).
 

@@ -1,0 +1,4 @@
+# app.container - Podman Quadlet for the published application service.
+#
+# Status: pending publication.
+# Sensitive values (image, ports, volumes, credentials) are intentionally excluded.

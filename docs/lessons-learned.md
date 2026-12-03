@@ -2,33 +2,32 @@
 
 Post-incident summaries from operating HomeLab-SecOps. Each entry
 describes symptoms, root cause, remediation and the preventive measures adopted.
-Operational identifiers (IP addresses, ports, users, paths, hashes) are
-intentionally omitted.
+Operational identifiers (IP addresses, ports, users, paths, hashes, software
+versions and hardware details) are intentionally omitted.
 
-| ID | Date | Component | Root cause | Status |
-|----|------|-----------|------------|--------|
-| INC-01 | — | Jellyfin container | Corrupted container state after OS upgrade + power loss | Resolved |
-| INC-02 | May 2026 | Host boot | Kernel panic after `apt upgrade`, wrong kernel file targeted | Resolved |
-| INC-03 | Nov 2026 | Jellyfin database | SQLite page corruption, suspected storage write path | Mitigated, root cause open |
+| ID | Component | Root cause | Status |
+|----|-----------|------------|--------|
+| INC-01 | Application container | Corrupted container state after OS upgrade + power loss | Resolved |
+| INC-02 | Host boot | Kernel panic after a system upgrade, wrong kernel file targeted | Resolved |
+| INC-03 | Application database | SQLite page-level corruption | Mitigated |
 
 ---
 
-## INC-01 — Jellyfin container inconsistency after upgrade and power loss
+## INC-01 — Application container inconsistency after upgrade and power loss
 
-**Symptoms.** After a system upgrade and reboot, the Jellyfin container entered
-a restart loop with `System.IO.FileNotFoundException` (missing
-`Jellyfin.Server.Implementations` assembly). An unexpected power loss occurred
-while the container was looping. Running the same image with `podman run --rm`
-worked, so the image itself was intact.
+**Symptoms.** After a system upgrade and reboot, an application container
+entered a restart loop with a missing-assembly exception. An unexpected power
+loss occurred while the container was looping. Running the same image in a
+throwaway container worked, so the image itself was intact.
 
 **Root cause.** The persistent container state (OCI metadata) was corrupted by
 the upgrade and the abrupt power loss. Bind-mounted volumes and the SQLite
-library were not damaged, but the database used `DELETE` journaling, which is
+database were not damaged, but the database used `DELETE` journaling, which is
 more vulnerable to power loss.
 
 **Remediation.**
 1. Removed the corrupted container and pulled a clean image of the same version.
-2. Verified bind mounts, the ext4 filesystem and the overlay storage driver.
+2. Verified bind mounts, the filesystem and the storage driver.
 3. Switched SQLite to WAL journaling and validated with `PRAGMA integrity_check`.
 
 **Preventive measures.**
@@ -37,58 +36,52 @@ more vulnerable to power loss.
 
 ---
 
-## INC-02 — Host not booting after `apt upgrade`
+## INC-02 — Host not booting after a system upgrade
 
-**Symptoms.** After `apt update && apt upgrade` and a reboot, the host stopped
-responding: SSH refused and then timed out, the device disappeared from the
-router and no boot logs were written.
+**Symptoms.** After a system upgrade and a reboot, the host stopped responding
+on the network and no boot logs were written.
 
 **Root cause (cascade).**
-- The new kernel caused a kernel panic (`Attempted to kill init!`,
-  `exitcode=0x0000000b`, i.e. SIGSEGV in systemd) before networking started.
-- Recovery attempts initially targeted `kernel8.img` (Raspberry Pi 4) instead of
-  `kernel_2712.img` (Raspberry Pi 5), so reverting had no effect.
-- Latent issues uncovered during diagnosis:
+- The new kernel caused a kernel panic (`Attempted to kill init!`, SIGSEGV in
+  systemd) before networking started.
+- Recovery attempts initially targeted the kernel file of a different board
+  model, so reverting had no effect.
+- Latent issues uncovered during diagnosis, all of them fixed:
 
 | Issue | Impact |
 |-------|--------|
-| SSH socket activation in Debian Trixie | `ssh.socket` listened on the default port, ignoring the port set in `sshd_config` |
-| NetworkManager `managed=false` | With `dhcpcd` removed by the upgrade, no process brought the Ethernet interface up |
+| SSH socket activation | `ssh.socket` ignored the listening configuration set in `sshd_config` |
+| NetworkManager `managed=false` | After the upgrade removed the previous DHCP client, no process brought the interface up |
 | Stale cloud-init cache | Network configuration for a different interface name |
 | `flush ruleset` in `nftables.conf` | Erased UFW rules after they were loaded |
 
-**Remediation.** The SD card was mounted on a separate Linux machine and the
-last known-good kernel and initramfs were copied to the Raspberry Pi 5 boot
-files. Temporary diagnostic changes were then reverted and the cloud-init cache
-cleaned.
+**Remediation.** The storage medium was mounted on a separate Linux machine and
+the last known-good kernel and initramfs were restored to the boot partition.
+Temporary diagnostic changes were then reverted, the cloud-init cache cleaned,
+and the firewall configuration fixed so UFW rules persist across reboots.
 
 **Preventive measures — upgrade protocol.**
 1. Confirm the exact hardware model: `cat /proc/device-tree/model`.
 2. Record the running kernel: `uname -r`.
-3. Back up the boot partition (or the full card) before upgrading.
-4. Keep an HDMI monitor available for the first boot after the upgrade.
-5. After upgrading, verify that the correct kernel file was updated.
-6. Enable a persistent journal (`/var/log/journal/`) so boot failures leave logs.
-
-| File | Raspberry Pi 4 | Raspberry Pi 5 |
-|------|----------------|----------------|
-| Kernel | `kernel8.img` | `kernel_2712.img` |
-| Initramfs | `initramfs8` | `initramfs_2712` |
-| Kernel suffix | `+rpt-rpi-v8` | `+rpt-rpi-2712` |
+3. Back up the boot partition (or the full disk) before upgrading.
+4. Keep local console access available for the first boot after the upgrade.
+5. After upgrading, verify that the kernel file for the actual board model was
+   updated.
+6. After the first boot, verify that firewall rules are loaded.
+7. Keep a persistent journal so boot failures leave logs.
 
 ---
 
-## INC-03 — Jellyfin `database disk image is malformed`
+## INC-03 — Application database `database disk image is malformed`
 
-**Symptoms.** `SQLite Error 11: database disk image is malformed` on the
-activity log endpoint, followed by `DbUpdateConcurrencyException`. The error
-appeared less than two hours after a successful `VACUUM`. Previous incidents had
+**Symptoms.** `SQLite Error 11: database disk image is malformed` on one
+application endpoint, followed by `DbUpdateConcurrencyException`. The error
+appeared shortly after a successful `VACUUM`. Earlier, smaller incidents had
 been fixed with `REINDEX`.
 
 **Evidence collected.**
-- No power loss or undervoltage (`vcgencmd get_throttled` = `0x0`).
-- No USB, ext4 or I/O errors in the kernel journal.
-- Read-only `badblocks` found no bad blocks (does not test the write path).
+- No power loss or undervoltage.
+- No filesystem or I/O errors in the kernel journal.
 - Damage limited to one table: `Rowid out of order` plus a desynchronized index.
 
 **Remediation.** Following a strict rule — never modify the production database
@@ -97,8 +90,8 @@ until a working copy is verified:
 2. Diagnose on a working copy with `PRAGMA integrity_check`.
 3. `REINDEX` fixed the index but not the page-level damage.
 4. Rebuilt the affected table inside a single transaction, using `Id+0` to avoid
-   SQLite optimizations that hide duplicates; 185 duplicated rows of a
-   low-value activity log table were discarded.
+   SQLite optimizations that hide duplicates; duplicated rows of a low-value
+   log table were discarded.
 5. Verified integrity, row counts, sequence and schema; replaced production
    only after matching hashes, and removed stale `-wal`/`-shm` files.
 
@@ -111,10 +104,7 @@ until a working copy is verified:
 - A healthy database corrupted hours after `VACUUM`, without power loss, points
   to storage rather than the application.
 
-**Open actions.**
-- Write-path test of the microSD card (`f3write`/`f3read`).
-- Verify persistent journaling actually works.
-- Filter noisy IGMP firewall blocks so real kernel messages stay visible.
-- Periodic database health check (`PRAGMA quick_check`) with Telegram alert,
-  and verified database backups.
-- Migrate the root filesystem to SSD storage.
+**Preventive measures.**
+- Periodic database health checks (`PRAGMA quick_check`) with alerting.
+- Verified database backups.
+- Migration of the root filesystem to more reliable storage.

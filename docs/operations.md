@@ -75,7 +75,7 @@ sudo fail2ban-client set sshd unbanip <ip>
 
 ## 6. Backups
 
-Full-card image (run from a separate system or with services stopped):
+Full-disk image (run from a separate system or with services stopped):
 
 ```bash
 lsblk -p
@@ -92,4 +92,4 @@ sqlite3 <backup-dir>/<name>.db "PRAGMA integrity_check;"   # expected: ok
 
 ## 7. Before upgrading the system
 
-Follow the upgrade protocol in [Lessons learned — INC-02](lessons-learned.md#inc-02--host-not-booting-after-apt-upgrade).
+Follow the upgrade protocol in [Lessons learned — INC-02](lessons-learned.md#inc-02--host-not-booting-after-a-system-upgrade).

@@ -14,7 +14,7 @@ across reboots.
 | `quadlets/grafana.container` | Grafana |
 | `quadlets/loki.container` | Loki |
 | `quadlets/promtail.container` | Promtail |
-| `quadlets/jellyfin.container` | Jellyfin |
+| `quadlets/app.container` | Published application service |
 | `quadlets/traefik.container` | Traefik |
 
 ## Principles

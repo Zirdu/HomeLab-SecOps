@@ -13,9 +13,8 @@ observability. The primary objectives are:
 - Network exposure follows a deny-by-default approach
 - Administrative services (SSH, monitoring, dashboards) are never published to
   the Internet
-- A single media service is intentionally published over HTTPS through a
-  rootless reverse proxy (Traefik); the router only forwards HTTP/HTTPS to the
-  proxy, which terminates TLS and routes to the backend
+- A single service is intentionally published over HTTPS through a rootless
+  reverse proxy (Traefik), which terminates TLS and routes to the backend
 - Backend containers are not reachable directly from the Internet; they are
   attached to an internal Podman network shared with the reverse proxy
 - Any new public exposure is an explicit, documented decision
@@ -34,15 +33,16 @@ single application, while administrative access stays private.
 ## 4. Firewall Strategy
 - Host-based firewall (UFW) enforces allowlist policies
 - Default policy: deny incoming, allow outgoing
-- Only explicitly required traffic is permitted (SSH, VPN and the published
-  service), each rule documented with a comment
+- Only explicitly required traffic is permitted, each rule documented with a
+  comment
 - Firewall logging enabled to feed Fail2Ban and the observability stack
 - Firewall rules are designed to be auditable and maintainable
 - Changes to network policies are logged and reviewed
 
-> On Debian Trixie, UFW writes rules through `iptables-nft`. A `flush ruleset`
-> in `nftables.conf` can silently erase UFW rules at boot, so both
-> configurations must be reviewed together.
+> UFW on recent Debian releases writes rules through `iptables-nft`. Any
+> `flush ruleset` directive in `nftables.conf` can erase UFW rules at boot, so
+> both configurations are reviewed together and boot persistence of the
+> firewall rules is verified after every upgrade.
 
 ## 5. Container Networking
 - Container networking is isolated from the host network
