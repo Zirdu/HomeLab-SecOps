@@ -1,6 +1,6 @@
 # Lessons Learned
 
-Post-incident summaries from operating Raspberry-Pi-Server. Each entry
+Post-incident summaries from operating HomeLab-SecOps. Each entry
 describes symptoms, root cause, remediation and the preventive measures adopted.
 Operational identifiers (IP addresses, ports, users, paths, hashes) are
 intentionally omitted.

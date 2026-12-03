@@ -1,6 +1,6 @@
 # Containers
 
-Container definitions for the workloads hosted on Raspberry-Pi-Server.
+Container definitions for the workloads hosted on HomeLab-SecOps.
 
 All services run as rootless Podman containers managed by systemd. See
 [`podman/`](podman/README.md) for details.

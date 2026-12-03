@@ -2,7 +2,7 @@
 
 ## 1. Objective
 
-The detection and monitoring strategy of Raspberry-Pi-Server is designed to
+The detection and monitoring strategy of HomeLab-SecOps is designed to
 identify abnormal behavior, security-relevant events, and infrastructure
 anomalies as early as possible.
 

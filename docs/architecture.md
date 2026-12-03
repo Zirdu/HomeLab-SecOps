@@ -1,7 +1,7 @@
 # Architecture Overview
 
 ## 1. Project Scope
-Raspberry-Pi-Server is designed as an edge / small-scale production-like environment
+HomeLab-SecOps is designed as an edge / small-scale production-like environment
 focused on automation, observability, and defensive security. Its goal is to
 provide a stable and auditable infrastructure while supporting containerized
 workloads.

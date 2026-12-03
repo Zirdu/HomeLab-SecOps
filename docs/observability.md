@@ -1,7 +1,7 @@
 # Observability Overview
 
 ## 1. Objectives
-The observability stack in Raspberry-Pi-Server provides visibility into both system
+The observability stack in HomeLab-SecOps provides visibility into both system
 operations and security events. The main objectives are:
 
 - Monitor system health and container workloads

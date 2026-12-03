@@ -1,7 +1,7 @@
-# Raspberry-Pi-Server
+# HomeLab-SecOps
 Security-focused DevOps homelab on a Raspberry Pi 5 with automation, observability and defensive controls
 
-Raspberry-Pi-Server is a security-focused DevOps and Platform Engineering project
+HomeLab-SecOps is a security-focused DevOps and Platform Engineering project
 running on a Raspberry Pi 5 (ARM64) with Raspberry Pi OS based on Debian 13
 (Trixie), designed as an edge / small-scale production-like environment.
 
@@ -101,7 +101,7 @@ implementation details that could increase attack surface.
 
 ## Observability & monitoring
 
-Raspberry-Pi-Server includes a centralized observability stack designed for both
+HomeLab-SecOps includes a centralized observability stack designed for both
 operational insight and security monitoring:
 
 - Centralized log aggregation

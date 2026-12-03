@@ -1,7 +1,7 @@
 # Threat Model
 
 ## 1. Scope & Assumptions
-This threat model covers the Raspberry-Pi-Server platform as an edge / small-scale
+This threat model covers the HomeLab-SecOps platform as an edge / small-scale
 production-like Linux environment. The focus is on infrastructure, access
 channels, containerized services, and observability components.
 

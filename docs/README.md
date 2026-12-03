@@ -1,6 +1,6 @@
 # Documentation
 
-Design and security documentation for Raspberry-Pi-Server.
+Design and security documentation for HomeLab-SecOps.
 
 | Document | Description |
 |----------|-------------|

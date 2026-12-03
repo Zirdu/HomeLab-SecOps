@@ -1,7 +1,7 @@
 # Security Overview
 
 ## 1. Security Objectives
-Raspberry-Pi-Server is designed with a security-first approach to minimize attack surface,
+HomeLab-SecOps is designed with a security-first approach to minimize attack surface,
 ensure auditability, and provide resilience against unauthorized access. The
 objectives include:
 

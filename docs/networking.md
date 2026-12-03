@@ -1,7 +1,7 @@
 # Networking Overview
 
 ## 1. Networking Objectives
-The networking design of Raspberry-Pi-Server prioritizes security, control, and
+The networking design of HomeLab-SecOps prioritizes security, control, and
 observability. The primary objectives are:
 
 - Minimize attack surface by default
