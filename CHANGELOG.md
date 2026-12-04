@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Malware and rootkit scanning design document (`docs/malware-scanning.md`):
+  scanning pipeline, exit-code contracts, design decisions and lessons learned
+  from the scanner v2.0 refactor. The weekly scan now includes chkrootkit, as
+  described in `docs/security.md`.
 - Operations runbook (`docs/operations.md`) and post-incident reviews
   (`docs/lessons-learned.md`), consolidated from internal documentation.
 - Traefik reverse proxy in architecture, networking and container docs, plus a

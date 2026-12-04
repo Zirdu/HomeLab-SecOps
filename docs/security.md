@@ -63,7 +63,8 @@ Recommended workflow:
 6. Results summarized and sent to the alerting channel
 
 Scans are scheduled and scoped to keep resource usage under control on
-constrained hardware.
+constrained hardware. See [Malware & Rootkit Scanning](malware-scanning.md) for
+the automated scanning pipeline.
 
 ## 7. Container Security
 - Containers run rootless to minimize privilege escalation risk

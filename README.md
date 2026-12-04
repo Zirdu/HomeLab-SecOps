@@ -137,6 +137,7 @@ Provisioning and configuration management are designed to be treated as code.
 | [Threat Model](docs/threat-model.md) | Assets, threat actors, STRIDE and threat register |
 | [Observability](docs/observability.md) | Metrics, logs, dashboards and alerting |
 | [Detection & Monitoring](docs/detection-monitoring.md) | Security signals and detection approach |
+| [Malware & Rootkit Scanning](docs/malware-scanning.md) | Automated scanning pipeline and v2.0 refactor lessons |
 | [Operations](docs/operations.md) | Runbook: Quadlets, reverse proxy, Fail2Ban and backups |
 | [Lessons Learned](docs/lessons-learned.md) | Post-incident reviews and preventive measures |
 
